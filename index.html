@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ROASTERY | Premium Coffee Experience Whitefield</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg: #030303;
+            --accent: #d4af37;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .glow-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #030303 100%);
+        }
+
+        .glow-sphere {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.07) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 20s infinite alternate;
+        }
+
+        @keyframes float {
+            0% { transform: translate(-10%, -10%); }
+            100% { transform: translate(20%, 20%); }
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: 0.4s;
+            backdrop-filter: blur(0px);
+        }
+
+        nav.scrolled {
+            background: rgba(3, 3, 3, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 8%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #fff, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s 0.3s forwards;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s 0.6s forwards;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--text-main);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 40px;
+            transition: 0.4s;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--accent);
+            transform: translateY(-10px);
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Services */
+        .service-icon {
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        /* Reviews */
+        .testimonial-author {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .author-info h4 {
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: var(--accent);
+            display: flex;
+            gap: 2px;
+            margin-bottom: 15px;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .map-embed {
+            width: 100%;
+            height: 400px;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            filter: grayscale(1) invert(1) contrast(0.8);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 8%;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .contact-container { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg">
+        <div class="glow-sphere" style="top: 10%; left: 10%;"></div>
+        <div class="glow-sphere" style="bottom: 10%; right: 10%; background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);"></div>
+    </div>
+
+    <nav id="navbar">
+        <div class="logo">THE ROASTERY</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#services">Menu</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Visit Us</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Crafting the Perfect <br><span style="color: var(--accent)">Brew for Visionaries.</span></h1>
+        <p>Premium artisanal coffee in the heart of Whitefield. Designed for the IT crowd, startup founders, and the urban elite of Bangalore.</p>
+        <div class="cta-group">
+            <a href="tel:+919876543210" class="btn btn-primary">
+                <i data-lucide="phone-call"></i> Call Now
+            </a>
+            <a href="#contact" class="btn" style="border: 1px solid var(--glass-border); color: white;">
+                Find Us
+            </a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="glass-card" style="max-width: 900px; margin: 0 auto; text-align: center;">
+            <h2 class="section-title">The Whitefield Standard</h2>
+            <p style="font-size: 1.1rem; color: var(--text-dim);">
+                Located in the pulse of Bangalore's tech corridor, The Roastery is more than a cafe—it's a sanctuary for high-performance individuals. We blend traditional roasting techniques with modern aesthetics to provide a workspace that inspires and coffee that fuels innovation.
+            </p>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Signature Offerings</h2>
+        <div class="grid">
+            <div class="glass-card">
+                <i data-lucide="coffee" class="service-icon" size="32"></i>
+                <h3>Single Origin Pour</h3>
+                <p style="color: var(--text-dim); margin-top: 10px;">Rare beans ethically sourced from the Baba Budan Giri hills, roasted in-house daily.</p>
+            </div>
+            <div class="glass-card">
+                <i data-lucide="zap" class="service-icon" size="32"></i>
+                <h3>Precision Espresso</h3>
+                <p style="color: var(--text-dim); margin-top: 10px;">Perfectly pulled shots using our custom La Marzocco setup for maximum clarity.</p>
+            </div>
+            <div class="glass-card">
+                <i data-lucide="wifi" class="service-icon" size="32"></i>
+                <h3>Tech-Ready Lounge</h3>
+                <p style="color: var(--text-dim); margin-top: 10px;">High-speed fiber optic internet and ergonomic seating designed for marathon coding sessions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <h2 class="section-title">Word on the Street</h2>
+        <div class="grid">
+            <div class="glass-card">
+                <div class="stars">
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                </div>
+                <p>"The best cold brew in Whitefield. Perfect vibe for my morning stand-up meetings. Highly recommend the avocado toast."</p>
+                <div class="testimonial-author">
+                    <div class="author-info"><h4>Ananya R.</h4><p style="font-size: 0.8rem; color: var(--text-dim);">Tech Lead</p></div>
+                </div>
+            </div>
+            <div class="glass-card">
+                <div class="stars">
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                </div>
+                <p>"Finally a place that understands specialty coffee. The staff is knowledgeable and the glass interiors are stunning."</p>
+                <div class="testimonial-author">
+                    <div class="author-info"><h4>Rahul S.</h4><p style="font-size: 0.8rem; color: var(--text-dim);">Founder, Stealth Startup</p></div>
+                </div>
+            </div>
+            <div class="glass-card">
+                <div class="stars">
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                    <i data-lucide="star" fill="currentColor" size="16"></i>
+                </div>
+                <p>"4.8 stars for a reason. Great parking space and consistent quality every single time I visit."</p>
+                <div class="testimonial-author">
+                    <div class="author-info"><h4>Vikram M.</h4><p style="font-size: 0.8rem; color: var(--text-dim);">Local Resident</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-container">
+            <div class="glass-card">
+                <h2 style="margin-bottom: 30px;">Locate Excellence</h2>
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: var(--accent);">Address</h4>
+                    <p>12th Main, EPIP Zone, Whitefield,<br>Bangalore, Karnataka 560066</p>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: var(--accent);">Hours</h4>
+                    <p>Mon – Sun: 08:00 AM – 11:00 PM</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--accent);">Direct Line</h4>
+                    <p>+91 98765 43210</p>
+                </div>
+            </div>
+            <iframe class="map-embed" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9!2d77.7!3d12.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU0JzAwLjAiTiA3N8KwNDInMDAuMCJF!5e0!3m2!1sen!2sin!4v1620000000000" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 THE ROASTERY WHITEFIELD. ALL RIGHTS RESERVED.</p>
+        <p style="font-size: 0.7rem; margin-top: 10px; opacity: 0.5;">DESIGNED FOR THE DIGITAL ELITE</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Simple Reveal Animation
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = '0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
+
